@@ -58,7 +58,210 @@ Finally, verify the new endpoint is working by trying it out by going to the `/d
 
 🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
 
+---
 
+## 📋 Project Documentation: How to Run the Travel Weather API
+
+This project is a **FastAPI-based Travel Weather API** that provides historical weather data for various countries, cities, and months. Below is a comprehensive guide on how to set up, run, and interact with the application.
+
+### 🏗️ Project Overview
+
+The Travel Weather API is built with:
+- **FastAPI**: Modern Python web framework for building APIs
+- **Python 3.10**: Core programming language
+- **Uvicorn**: ASGI server for running the FastAPI application
+- **Pytest**: Testing framework for unit tests
+
+### 📁 Project Structure
+
+```
+mslearn-advanced-copilot/
+├── main.py              # Main FastAPI application
+├── requirements.txt     # Python dependencies
+├── weather.json         # Historical weather data
+├── test_main.py         # Test suite
+├── pyproject.toml       # Python project configuration
+├── Dockerfile           # Container configuration
+├── devcontainer.json    # Dev container settings
+├── static/              # Static files
+│   └── openapi.json     # OpenAPI schema
+└── images/              # Documentation images
+```
+
+### 🚀 Getting Started
+
+#### Prerequisites
+
+- Python 3.10 or higher
+- pip (Python package manager)
+- Git (for cloning the repository)
+
+#### Option 1: Run with GitHub Codespaces (Recommended)
+
+1. **Open in Codespaces**: Click the "Open in GitHub Codespaces" badge at the top of this README
+2. **Wait for setup**: The dev container will automatically install all dependencies
+3. **Start the server**: Run the following command in the terminal:
+   ```bash
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+#### Option 2: Local Development Setup
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+   cd mslearn-advanced-copilot
+   ```
+
+2. **Create a virtual environment** (optional but recommended):
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+3. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Start the server**:
+   ```bash
+   uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+   ```
+
+#### Option 3: Using Docker
+
+1. **Build the Docker image**:
+   ```bash
+   docker build -t travel-weather-api .
+   ```
+
+2. **Run the container**:
+   ```bash
+   docker run -p 8000:8000 travel-weather-api
+   ```
+
+### 🌐 Accessing the API
+
+Once the server is running, you can access:
+
+- **API Documentation**: http://localhost:8000/docs (Interactive Swagger UI)
+- **Alternative Docs**: http://localhost:8000/redoc (ReDoc interface)
+- **Root Endpoint**: http://localhost:8000/ (redirects to /docs)
+
+### 📡 API Endpoints
+
+The API provides the following endpoints:
+
+#### 1. **Get All Countries**
+- **Endpoint**: `GET /countries`
+- **Description**: Returns a list of all available countries
+- **Response**: Array of country names
+- **Example**: 
+  ```bash
+  curl http://localhost:8000/countries
+  ```
+
+#### 2. **Get Cities by Country**
+- **Endpoint**: `GET /countries/{country}`
+- **Description**: Returns all cities available for a specific country
+- **Parameters**: 
+  - `country`: Country name (e.g., "Spain", "England")
+- **Example**: 
+  ```bash
+  curl http://localhost:8000/countries/Spain
+  ```
+
+#### 3. **Get Monthly Weather Data**
+- **Endpoint**: `GET /countries/{country}/{city}/{month}`
+- **Description**: Returns historical high and low temperatures for a specific location and month
+- **Parameters**: 
+  - `country`: Country name
+  - `city`: City name
+  - `month`: Month name (e.g., "January", "February")
+- **Example**: 
+  ```bash
+  curl http://localhost:8000/countries/Spain/Seville/January
+  ```
+
+### 🧪 Running Tests
+
+The project includes a comprehensive test suite using pytest:
+
+1. **Run all tests**:
+   ```bash
+   pytest
+   ```
+
+2. **Run tests with verbose output**:
+   ```bash
+   pytest -v
+   ```
+
+3. **Run specific test file**:
+   ```bash
+   pytest test_main.py
+   ```
+
+### 📊 Sample Data
+
+The API uses historical weather data stored in `weather.json` for countries including:
+- England (London)
+- France (Paris)
+- Germany (Berlin)
+- Italy (Rome)
+- Peru (Lima)
+- Portugal (Lisbon)
+- Spain (Seville)
+
+Each location includes monthly temperature data with high and low values in Fahrenheit.
+
+### 🔧 Development
+
+#### Adding New Data
+
+To add new countries, cities, or weather data:
+
+1. Edit the `weather.json` file
+2. Follow the existing JSON structure:
+   ```json
+   {
+     "CountryName": {
+       "CityName": {
+         "MonthName": {"high": 75, "low": 60}
+       }
+     }
+   }
+   ```
+
+#### Environment Variables
+
+The application can be configured using environment variables:
+- `HOST`: Server host (default: 0.0.0.0)
+- `PORT`: Server port (default: 8000)
+
+### 🐛 Troubleshooting
+
+#### Common Issues
+
+1. **Port already in use**: Change the port number in the uvicorn command
+2. **Module not found**: Ensure all dependencies are installed with `pip install -r requirements.txt`
+3. **Permission denied**: Check file permissions or run with appropriate privileges
+
+#### Debug Mode
+
+To enable debug mode with auto-reload:
+```bash
+uvicorn main:app --reload --log-level debug
+```
+
+### 🔗 Additional Resources
+
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [Uvicorn Documentation](https://www.uvicorn.org/)
+- [Pytest Documentation](https://docs.pytest.org/)
+
+---
 
 # Legal Notices
 
